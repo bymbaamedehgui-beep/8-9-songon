@@ -130,8 +130,10 @@ select.inp { appearance: none; background-image: url("data:image/svg+xml,%3Csvg 
 /* ── Нүүр ── */
 .home { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: center; min-height: calc(100vh - 40px); min-height: calc(100dvh - 40px); max-width: 1160px; margin: 0 auto; padding: 28px 24px; }
 .home h1 { margin-bottom: 14px; }
-.flagrow { display: flex; gap: 6px; margin-bottom: 18px; }
+.flagrow { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.flagrow .flags { display: flex; gap: 6px; }
 .flagrow svg { width: 34px; height: 24px; }
+.gtag { padding: 5px 12px 6px; border: 2px solid var(--ink); border-radius: 999px; font: 600 16px/1 var(--display); color: var(--ink); background: #fff; }
 .lead { font-size: 19px; line-height: 1.5; color: var(--ink-2); max-width: 32em; margin-bottom: 28px; }
 .modes { display: grid; gap: 14px; max-width: 520px; }
 .mode-main { display: flex; align-items: center; gap: 16px; width: 100%; padding: 16px 18px; text-align: left; border: 2px solid var(--ink); border-radius: var(--r); background: var(--ink); color: #fff; box-shadow: 4px 4px 0 var(--yellow); transition: transform .08s, box-shadow .08s; }
@@ -437,7 +439,7 @@ select.inp { appearance: none; background-image: url("data:image/svg+xml,%3Csvg 
 <section class="screen on" id="s-home">
   <div class="home">
     <div>
-      <div class="flagrow" aria-hidden="true" id="homeFlags"></div>
+      <div class="flagrow"><span class="flags" aria-hidden="true" id="homeFlags"></span><span class="gtag">8–9-р анги</span></div>
       <h1>Бүтээе сөнөөе</h1>
       <p class="lead">Далд флотыг ол. Нүд бүрийг буудахын өмнө бодлого бод — зөв бодсон үед л сум тусна.</p>
       <div class="modes">
@@ -947,12 +949,12 @@ const PROBLEMS = {
    https://cyber-math.com/api/questions?game=<анги>&topic=<node_id|0>&n=60
    → {id,text,choices[],correct,hint,difficulty,node_id,topic_name} → {q,opts,a,sol,lv,cm}.
    ?game_topics=<анги> → бүлэг, сэдвийн жагсаалт. Сүлжээ тасарвал дээрх жишиг сан + «Офлайн» тэмдэг.
-   URL ?grade=<6..12>&topic=<node_id|0> — анхны сонголт (Тоглоомын төвөөс ирнэ). */
+   URL ?grade=<8|9>&topic=<node_id|0> — анхны сонголт (Тоглоомын төвөөс ирнэ). Өөр анги ирвэл 8-р анги. */
 const CMQ = (function () {
-  const GRADES = ['6', '7', '8', '9', '10', '11', '12'];
+  const GRADES = ['8', '9'];            // Бүтээе сөнөөе — зөвхөн 8, 9-р анги (10–11 нь Grade Battle)
   const MIN_TOPIC = 10;
-  const ALL_ONLY = { '11': 1 };
-  const SOON = { '11': 1 };
+  const ALL_ONLY = {};
+  const SOON = {};
   const N = 60;
   const ORDER = { easy: ['easy', 'medium', 'hard'], medium: ['medium', 'easy', 'hard'], hard: ['hard', 'medium', 'easy'] };
   const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$|\.localhost$/.test(location.hostname);
